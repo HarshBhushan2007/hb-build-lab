@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./ui/BrandIcons";
-import { routes } from "../data/nav";
+import { routes, adminRoute } from "../data/nav";
 import { site } from "../data/site";
 
 export function SiteFooter() {
@@ -36,9 +36,17 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
-            © {new Date().getFullYear()} {site.name} · All systems documented
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
+              © {new Date().getFullYear()} {site.name} · All systems documented
+            </p>
+            <Link
+              to={adminRoute.path}
+              className="font-mono text-[9px] uppercase tracking-[0.16em] text-dim transition-colors hover:text-accent"
+            >
+              Admin
+            </Link>
+          </div>
           <div className="flex items-center gap-2">
             <a href={site.links.github} target="_blank" rel="noreferrer noopener" className="grid h-9 w-9 place-items-center border border-hair text-muted transition-colors hover:border-accent/40 hover:text-accent" aria-label="GitHub profile">
               <GithubIcon size={14} />
